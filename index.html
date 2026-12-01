@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="Criação de sites profissionais para empresas, lojas e pequenos negócios. Destaque sua marca na internet e conquiste novos clientes.">
+  <title>Seu negócio em destaque na internet | Souza Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --muted: #64716b;
+      --green: #157b55;
+      --green-dark: #106344;
+      --lime: #d7f36a;
+      --cream: #f7f8f6;
+      --line: #e6eae6;
+      --white: #fff;
+      --shadow: 0 24px 70px rgba(29, 48, 39, .12);
+      font-family: "DM Sans", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--cream); }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .announcement { padding: 10px 20px; color: #eaf5ee; background: #19382c; text-align: center; font-size: 13px; }
+    .announcement a { font-weight: 700; color: var(--lime); }
+
+    header { position: sticky; z-index: 20; top: 0; background: rgba(247, 248, 246, .92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(23, 36, 31, .07); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: Manrope, sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; color: #183527; background: var(--lime); }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #53625a; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 23px; border: 0; border-radius: 9px; color: #fff; background: var(--green); font: inherit; font-size: 14px; font-weight: 700; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(21, 123, 85, .2); }
+    .button svg { width: 18px; height: 18px; }
+    .nav-cta { min-height: 43px; padding: 0 17px; font-size: 13px; }
+
+    .hero { position: relative; overflow: hidden; padding: 84px 0 92px; }
+    .hero::before { position: absolute; z-index: -1; top: -190px; right: -200px; width: 610px; height: 610px; border-radius: 50%; background: radial-gradient(circle, rgba(215,243,106,.28), rgba(215,243,106,0) 69%); content: ""; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 62px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 21px; color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow::before { width: 22px; height: 2px; background: var(--green); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; }
+    h1 { max-width: 650px; margin-bottom: 20px; font-size: clamp(42px, 5.2vw, 66px); line-height: 1.08; letter-spacing: -3.2px; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 540px; margin-bottom: 29px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
+    .hero-actions .button { min-height: 57px; padding: 0 23px; }
+    .proof { display: flex; align-items: center; gap: 11px; margin-top: 27px; color: var(--muted); font-size: 13px; }
+    .proof-check { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: var(--green); background: #e5f2e9; font-size: 13px; font-weight: 800; }
+
+    .showcase { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .showcase-photo { position: absolute; inset: 20px 20px 22px 57px; overflow: hidden; border-radius: 22px; background: #c8d6ca; box-shadow: var(--shadow); }
+    .showcase-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .showcase-photo::after { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(18,43,32,.08), rgba(18,43,32,.31)); content: ""; }
+    .browser-card { position: relative; z-index: 1; width: min(390px, 83%); overflow: hidden; border: 1px solid rgba(255,255,255,.84); border-radius: 15px; background: #fff; box-shadow: 0 25px 65px rgba(15,34,25,.22); animation: float 6s ease-in-out infinite; }
+    .browser-top { height: 35px; display: flex; align-items: center; gap: 5px; padding: 0 13px; border-bottom: 1px solid #eef0ed; }
+    .browser-dot { width: 7px; height: 7px; border-radius: 50%; background: #d8ded8; }
+    .browser-site { width: 43%; height: 10px; margin: 0 auto; border-radius: 5px; background: #f0f2ef; }
+    .mini-site { padding: 20px; }
+    .mini-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 23px; }
+    .mini-logo { width: 60px; height: 8px; border-radius: 5px; background: #183d2d; }
+    .mini-menu { display: flex; gap: 8px; }
+    .mini-menu i { width: 22px; height: 5px; border-radius: 4px; background: #e4e9e3; }
+    .mini-content { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 12px; }
+    .mini-lines strong { display: block; width: 95%; height: 12px; margin-bottom: 7px; border-radius: 4px; background: #173a2b; }
+    .mini-lines strong:nth-child(2) { width: 76%; }
+    .mini-lines p { width: 95%; height: 5px; margin: 12px 0; border-radius: 3px; background: #e2e8e1; }
+    .mini-lines p:nth-of-type(2) { width: 68%; margin-top: -6px; }
+    .mini-lines span { width: 65px; height: 20px; display: block; border-radius: 5px; background: var(--green); }
+    .mini-image { height: 100px; overflow: hidden; border-radius: 8px; background: #e8efdf; }
+    .mini-image img { width: 100%; height: 100%; object-fit: cover; }
+    .floating-note { position: absolute; z-index: 2; right: -5px; bottom: 34px; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border: 1px solid #edf0ec; border-radius: 12px; background: #fff; box-shadow: 0 14px 35px rgba(15,34,25,.13); }
+    .note-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--green); background: #eaf4e9; font-size: 18px; }
+    .floating-note strong, .floating-note small { display: block; }
+    .floating-note strong { margin-bottom: 3px; font-size: 12px; }
+    .floating-note small { color: var(--muted); font-size: 11px; }
+
+    .trust-strip { padding: 23px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px 48px; color: #53625a; font-size: 13px; font-weight: 600; }
+    .trust-item { display: inline-flex; align-items: center; gap: 9px; }
+    .trust-item span { color: var(--green); font-size: 17px; }
+
+    section { padding: 94px 0; }
+    .section-heading { max-width: 670px; margin: 0 auto 43px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 { margin-bottom: 14px; font-size: clamp(31px, 4vw, 44px); line-height: 1.16; letter-spacing: -1.7px; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .service-card { min-height: 205px; padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: #b7d8c6; box-shadow: 0 17px 38px rgba(32,57,43,.08); }
+    .service-icon { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 22px; border-radius: 12px; color: var(--green); background: #eaf4e9; font-size: 20px; }
+    .service-card h3 { margin-bottom: 8px; font-size: 17px; letter-spacing: -.3px; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+    .portfolio { background: #eef2ed; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .compare-card { overflow: hidden; border: 1px solid #e1e7df; border-radius: 16px; background: #fff; }
+    .compare-label { display: flex; align-items: center; justify-content: space-between; padding: 17px 20px; font-size: 13px; font-weight: 700; }
+    .badge { padding: 6px 10px; border-radius: 30px; color: #6a756e; background: #f0f2ef; font-size: 10px; letter-spacing: .5px; text-transform: uppercase; }
+    .badge.after { color: var(--green-dark); background: #e4f3e7; }
+    .demo-window { min-height: 275px; margin: 0 12px 12px; overflow: hidden; border: 1px solid #edf0ed; border-radius: 10px; background: #fbfcfa; }
+    .old-site { padding: 23px; background: #f6f5f1; }
+    .old-site .old-title { width: 60%; height: 17px; margin: 7px auto 15px; background: #b8b8b4; }
+    .old-site .old-image { height: 83px; margin-bottom: 13px; background: repeating-linear-gradient(45deg,#e1e0dc,#e1e0dc 8px,#d8d7d2 8px,#d8d7d2 16px); }
+    .old-site .old-line { width: 90%; height: 7px; margin: 8px auto; background: #d3d2cd; }
+    .old-site .old-button { width: 100px; height: 24px; margin: 14px auto 0; background: #b9b9b2; }
+    .modern-site { min-height: 100%; padding: 18px; color: #fff; background: #173a2b; }
+    .modern-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 23px; }
+    .modern-logo { width: 56px; height: 7px; border-radius: 4px; background: #d7f36a; }
+    .modern-links { display: flex; gap: 8px; }
+    .modern-links i { width: 20px; height: 4px; background: rgba(255,255,255,.5); }
+    .modern-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px; }
+    .modern-hero b { display: block; width: 90%; height: 10px; margin: 7px 0; border-radius: 3px; background: #fff; }
+    .modern-hero b:nth-child(2) { width: 70%; }
+    .modern-hero p { width: 95%; height: 5px; margin: 12px 0; background: rgba(255,255,255,.45); }
+    .modern-hero em { width: 66px; height: 19px; display: block; border-radius: 4px; background: var(--lime); }
+    .modern-hero img { width: 100%; height: 108px; object-fit: cover; border-radius: 7px; }
+    .portfolio-note { max-width: 720px; margin: 24px auto 0; color: #63716a; text-align: center; font-size: 13px; line-height: 1.6; }
+
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .about-image { position: relative; min-height: 355px; overflow: hidden; border-radius: 18px; background: #dbe8d9; }
+    .about-image img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+    .about-image::after { position: absolute; inset: 0; background: linear-gradient(0deg,rgba(17,44,31,.27),transparent 65%); content: ""; }
+    .about-copy .eyebrow { margin-bottom: 17px; }
+    .about-copy h2 { margin-bottom: 17px; font-size: clamp(32px, 4vw, 45px); line-height: 1.14; letter-spacing: -1.8px; }
+    .about-copy > p { color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin: 24px 0 27px; padding: 0; list-style: none; }
+    .benefits li { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; }
+    .benefits li span { color: var(--green); font-size: 16px; }
+
+    .contact-section { padding: 0 0 92px; }
+    .contact-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 47px 52px; border-radius: 20px; color: #fff; background: #183b2c; }
+    .contact-card::after { position: absolute; top: -130px; right: 12%; width: 330px; height: 330px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 72px rgba(255,255,255,.025); content: ""; }
+    .contact-card > div, .contact-card > a { position: relative; z-index: 1; }
+    .contact-card .eyebrow { color: var(--lime); }
+    .contact-card .eyebrow::before { background: var(--lime); }
+    .contact-card h2 { max-width: 590px; margin-bottom: 11px; font-size: clamp(28px, 3.7vw, 40px); line-height: 1.15; letter-spacing: -1.5px; }
+    .contact-card p { max-width: 570px; margin-bottom: 0; color: #d0ded4; font-size: 14px; line-height: 1.7; }
+    .button-light { flex-shrink: 0; color: #1c3729; background: var(--lime); }
+    .button-light:hover { color: #1c3729; background: #e2fa91; box-shadow: 0 10px 25px rgba(0,0,0,.14); }
+
+    footer { padding: 25px 0; border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 12px; }
+    .footer-contact { color: var(--green-dark); font-weight: 700; }
+    .whatsapp-float { position: fixed; z-index: 30; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 10px; padding: 13px 18px; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; color: #fff; background: #20b66a; box-shadow: 0 12px 30px rgba(22,102,61,.27); font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-3px); background: #169b57; }
+    .whatsapp-float svg { width: 21px; height: 21px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { gap: 28px; }
+      .hero { padding: 65px 0 73px; }
+      h1 { font-size: clamp(39px, 6vw, 55px); }
+      .showcase { min-height: 370px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 38px; }
+      .contact-card { padding: 38px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, 500px); }
+      .announcement { font-size: 11px; }
+      .nav { min-height: 66px; }
+      .brand { font-size: 15px; }
+      .nav-links { display: none; }
+      .nav-cta { min-height: 39px; padding: 0 12px; font-size: 11px; }
+      .hero { padding: 55px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 23px; }
+      h1 { max-width: 520px; font-size: clamp(40px, 11vw, 55px); letter-spacing: -2.6px; }
+      .hero-copy { font-size: 15px; }
+      .hero-actions .button { width: 100%; }
+      .showcase { min-height: 330px; }
+      .showcase-photo { inset: 9px 10px 12px 25px; }
+      .floating-note { right: 0; bottom: 18px; }
+      .trust-inner { justify-content: flex-start; gap: 15px 20px; font-size: 12px; }
+      section { padding: 70px 0; }
+      .section-heading { margin-bottom: 30px; text-align: left; }
+      .section-heading .eyebrow { justify-content: flex-start; }
+      .section-heading h2 { font-size: 34px; }
+      .section-heading p { font-size: 14px; }
+      .services-grid { grid-template-columns: 1fr; gap: 12px; }
+      .service-card { min-height: auto; padding: 22px; }
+      .service-icon { margin-bottom: 17px; }
+      .compare { grid-template-columns: 1fr; gap: 14px; }
+      .demo-window { min-height: 230px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-image { min-height: 260px; }
+      .about-copy h2 { font-size: 36px; }
+      .benefits { grid-template-columns: 1fr; }
+      .contact-section { padding-bottom: 65px; }
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 32px 25px; }
+      .contact-card .button { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .whatsapp-float { right: 14px; bottom: 14px; padding: 12px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Seu próximo cliente pode estar procurando por você agora. <a href="#contato">Vamos conversar?</a></div>
+  <header>
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Souza Digital, início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9.2 12l3.2 3.1L20 7.5M14.5 7.5H20V13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        SOUZA DIGITAL
+      </a>
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#sobre">Por que ter um site?</a>
+      </div>
+      <a class="button nav-cta" href="https://wa.me/5515976020129?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20profissional%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Sua empresa, pronta para crescer</p>
+          <h1>Seu negócio merece estar na internet. <span>Nós colocamos sua empresa em destaque!</span></h1>
+          <p class="hero-copy">Crie uma presença digital profissional, conquiste novos clientes e mostre seus produtos e serviços para mais pessoas.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://wa.me/5515976020129?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20profissional%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer">
+              QUERO MEU SITE PROFISSIONAL
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="proof"><span class="proof-check">✓</span> Atendimento próximo, do primeiro contato ao seu novo site</div>
+        </div>
+        <div class="showcase reveal" aria-label="Exemplo visual de um site profissional">
+          <div class="showcase-photo"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Ambiente de trabalho moderno e iluminado" fetchpriority="high"></div>
+          <div class="browser-card" aria-hidden="true">
+            <div class="browser-top"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><div class="browser-site"></div></div>
+            <div class="mini-site">
+              <div class="mini-nav"><i class="mini-logo"></i><span class="mini-menu"><i></i><i></i><i></i></span></div>
+              <div class="mini-content"><div class="mini-lines"><strong></strong><strong></strong><p></p><p></p><span></span></div><div class="mini-image"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=420&q=80" alt=""></div></div>
+            </div>
+          </div>
+          <div class="floating-note"><span class="note-icon">↗</span><span><strong>Mais profissional</strong><small>Uma marca que transmite confiança</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <span class="trust-item"><span>✓</span> Feito para o seu negócio</span>
+        <span class="trust-item"><span>✓</span> Adaptado para celular</span>
+        <span class="trust-item"><span>✓</span> Contato fácil pelo WhatsApp</span>
+      </div>
+    </div>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Como podemos ajudar</p>
+          <h2>Tudo para sua empresa aparecer melhor na internet</h2>
+          <p>Uma presença online bem cuidada ajuda seus clientes a conhecer, confiar e escolher o seu negócio.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal"><span class="service-icon">▣</span><h3>Criação de sites profissionais</h3><p>Um site bonito, organizado e pensado para apresentar bem a sua empresa.</p></article>
+          <article class="service-card reveal"><span class="service-icon">⌂</span><h3>Sites para empresas e lojas</h3><p>Mostre sua empresa, seus produtos e tudo o que torna seu negócio especial.</p></article>
+          <article class="service-card reveal"><span class="service-icon">↗</span><h3>Páginas de divulgação</h3><p>Apresente produtos e serviços com páginas objetivas que incentivam o contato.</p></article>
+          <article class="service-card reveal"><span class="service-icon">✳</span><h3>Imagens e conteúdo comercial</h3><p>Melhore a forma de apresentar seus produtos com imagens e descrições mais atraentes.</p></article>
+          <article class="service-card reveal"><span class="service-icon">◎</span><h3>Divulgação digital</h3><p>Deixe sua marca mais visível com uma apresentação consistente nos canais digitais.</p></article>
+          <article class="service-card reveal"><span class="service-icon">＋</span><h3>Páginas para atrair clientes</h3><p>Tenha um caminho simples para transformar o interesse em conversas e oportunidades.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="demonstracao">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Uma nova impressão</p>
+          <h2>Veja a diferença que uma presença profissional pode fazer</h2>
+          <p>Seu site é a vitrine da sua empresa na internet. Um visual claro ajuda as pessoas a encontrar o que precisam e entrar em contato.</p>
+        </div>
+        <div class="compare">
+          <article class="compare-card reveal">
+            <div class="compare-label"><span>Uma apresentação sem destaque</span><span class="badge">Antes</span></div>
+            <div class="demo-window old-site" aria-label="Exemplo ilustrativo de um site antigo">
+              <div class="old-title"></div><div class="old-image"></div><div class="old-line"></div><div class="old-line"></div><div class="old-button"></div>
+            </div>
+          </article>
+          <article class="compare-card reveal">
+            <div class="compare-label"><span>Uma marca pronta para aparecer</span><span class="badge after">Depois</span></div>
+            <div class="demo-window modern-site" aria-label="Exemplo ilustrativo de um site moderno">
+              <div class="modern-top"><i class="modern-logo"></i><span class="modern-links"><i></i><i></i><i></i></span></div>
+              <div class="modern-hero"><div><b></b><b></b><p></p><em></em></div><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=480&q=80" alt="Exemplo de imagem para site empresarial" loading="lazy"></div>
+            </div>
+          </article>
+        </div>
+        <p class="portfolio-note">Demonstração visual ilustrativa. Cada projeto é desenvolvido de acordo com a identidade, os objetivos e os serviços da sua empresa.</p>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-image reveal"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Profissionais colaborando em um projeto de negócio" loading="lazy"></div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">Sua próxima oportunidade começa aqui</p>
+          <h2>Seu negócio merece ser visto com outros olhos.</h2>
+          <p>Transformamos ideias em presença digital. Seu negócio mais profissional, mais visível e preparado para conquistar novas oportunidades.</p>
+          <ul class="benefits">
+            <li><span>✓</span> Visual que transmite confiança</li>
+            <li><span>✓</span> Experiência para celular</li>
+            <li><span>✓</span> Serviços fáceis de encontrar</li>
+            <li><span>✓</span> Contato direto com sua empresa</li>
+          </ul>
+          <a class="button" href="https://wa.me/5515976020129?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20profissional%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer">Quero conversar sobre meu site <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contato">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">Vamos tirar sua ideia do papel?</p>
+            <h2>O próximo passo para sua empresa começa com uma conversa.</h2>
+            <p>Conte um pouco sobre o seu negócio. Vamos conversar sobre como apresentar sua empresa com mais profissionalismo na internet.</p>
+          </div>
+          <a class="button button-light" href="https://wa.me/5515976020129?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20profissional%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a7.9 7.9 0 0 1-11.7 6.9L4 19.5l1-4.1A7.9 7.9 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.2.2-.3.4-.1.7.5.8 1.1 1.4 1.9 1.9.3.2.5.1.7-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.4.2.5.3.5.5 0 .3-.2.8-.5 1-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.4-1.9-1.3-1.2-2-2.5-2.2-3.5-.1-.7.1-1.4.5-1.8Z" fill="currentColor"/></svg>
+            Falar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">↗</span> SOUZA DIGITAL</a>
+      <span>Sites profissionais para negócios que querem crescer.</span>
+      <a class="footer-contact" href="https://wa.me/5515976020129" target="_blank" rel="noopener noreferrer">WhatsApp: (15) 97602-0129</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5515976020129?text=Ol%C3%A1%21%20Vi%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20profissional%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" aria-label="Fale comigo agora pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.6a7.9 7.9 0 0 1-11.7 6.9L4 19.5l1-4.1A7.9 7.9 0 1 1 20 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5c.3-.5.6-.5.9-.5.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.5.6c-.2.2-.3.4-.1.7.5.8 1.1 1.4 1.9 1.9.3.2.5.1.7-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.4.2.5.3.5.5 0 .3-.2.8-.5 1-.4.4-1 .6-1.6.5-1-.2-2.2-.8-3.4-1.9-1.3-1.2-2-2.5-2.2-3.5-.1-.7.1-1.4.5-1.8Z" fill="currentColor"/></svg>
+    Fale comigo agora
+  </a>
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
